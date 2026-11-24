@@ -1,13 +1,13 @@
 <?php
 
-namespace Youvision\ThinkSpider\Command;
+namespace Initearth\ThinkSpider\Command;
 
 use think\console\Command;
 use think\console\Input;
 use think\console\Output;
-use Youvision\ThinkSpider\Model\SpiderStat;
-use Youvision\ThinkSpider\Model\SpiderVisit;
-use Youvision\ThinkSpider\SpiderManager;
+use Initearth\ThinkSpider\Model\SpiderStat;
+use Initearth\ThinkSpider\Model\SpiderVisit;
+use Initearth\ThinkSpider\SpiderManager;
 
 class Check extends Command
 {

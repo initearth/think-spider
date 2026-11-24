@@ -1,20 +1,20 @@
 <?php
 
-namespace Youvision\ThinkSpider;
+namespace Initearth\ThinkSpider;
 
 use think\Request;
 use think\Response;
-use Youvision\ThinkSpider\Model\SpiderVisit;
-use Youvision\ThinkSpider\Spider\AbstractSpider;
-use Youvision\ThinkSpider\Spider\Baidu;
-use Youvision\ThinkSpider\Spider\Bing;
-use Youvision\ThinkSpider\Spider\Google;
-use Youvision\ThinkSpider\Spider\Qihoo;
-use Youvision\ThinkSpider\Spider\Shenma;
-use Youvision\ThinkSpider\Spider\Sogou;
-use Youvision\ThinkSpider\Spider\Toutiao;
-use Youvision\ThinkSpider\Spider\Yandex;
-use Youvision\ThinkSpider\Support\Recorder;
+use Initearth\ThinkSpider\Model\SpiderVisit;
+use Initearth\ThinkSpider\Spider\AbstractSpider;
+use Initearth\ThinkSpider\Spider\Baidu;
+use Initearth\ThinkSpider\Spider\Bing;
+use Initearth\ThinkSpider\Spider\Google;
+use Initearth\ThinkSpider\Spider\Qihoo;
+use Initearth\ThinkSpider\Spider\Shenma;
+use Initearth\ThinkSpider\Spider\Sogou;
+use Initearth\ThinkSpider\Spider\Toutiao;
+use Initearth\ThinkSpider\Spider\Yandex;
+use Initearth\ThinkSpider\Support\Recorder;
 
 class SpiderManager
 {

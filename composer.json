@@ -1,5 +1,5 @@
 {
-    "name": "youvision/think-spider",
+    "name": "initearth/think-spider",
     "authors": [
         {
             "name": "initearth",
@@ -28,13 +28,13 @@
     },
     "autoload": {
         "psr-4": {
-            "Youvision\\ThinkSpider\\": "src/"
+            "Initearth\\ThinkSpider\\": "src/"
         }
     },
     "extra": {
         "think": {
             "services": [
-                "Youvision\\ThinkSpider\\Service"
+                "Initearth\\ThinkSpider\\Service"
             ]
         }
     },

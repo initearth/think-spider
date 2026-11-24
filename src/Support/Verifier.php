@@ -1,6 +1,6 @@
 <?php
 
-namespace Youvision\ThinkSpider\Support;
+namespace Initearth\ThinkSpider\Support;
 
 use think\facade\Cache;
 

@@ -1,11 +1,11 @@
 <?php
 
-namespace Youvision\ThinkSpider\Middleware;
+namespace Initearth\ThinkSpider\Middleware;
 
 use Closure;
 use think\facade\Log;
 use think\Request;
-use Youvision\ThinkSpider\SpiderManager;
+use Initearth\ThinkSpider\SpiderManager;
 
 class SpiderRecord
 {

@@ -1,8 +1,8 @@
 <?php
 
-namespace Youvision\ThinkSpider\Spider\Concerns;
+namespace Initearth\ThinkSpider\Spider\Concerns;
 
-use Youvision\ThinkSpider\Model\SpiderStat;
+use Initearth\ThinkSpider\Model\SpiderStat;
 
 trait QueryStat
 {

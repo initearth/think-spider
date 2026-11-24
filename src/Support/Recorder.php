@@ -1,12 +1,12 @@
 <?php
 
-namespace Youvision\ThinkSpider\Support;
+namespace Initearth\ThinkSpider\Support;
 
 use think\Request;
 use think\Response;
-use Youvision\ThinkSpider\Model\SpiderStat;
-use Youvision\ThinkSpider\Model\SpiderVisit;
-use Youvision\ThinkSpider\Spider\AbstractSpider;
+use Initearth\ThinkSpider\Model\SpiderStat;
+use Initearth\ThinkSpider\Model\SpiderVisit;
+use Initearth\ThinkSpider\Spider\AbstractSpider;
 
 class Recorder
 {

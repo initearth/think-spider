@@ -1,8 +1,8 @@
 <?php
 
-namespace Youvision\ThinkSpider\Spider;
+namespace Initearth\ThinkSpider\Spider;
 
-use Youvision\ThinkSpider\Spider\Concerns\QueryStat;
+use Initearth\ThinkSpider\Spider\Concerns\QueryStat;
 
 abstract class AbstractSpider
 {

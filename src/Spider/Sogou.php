@@ -1,6 +1,6 @@
 <?php
 
-namespace Youvision\ThinkSpider\Spider;
+namespace Initearth\ThinkSpider\Spider;
 
 class Sogou extends AbstractSpider
 {

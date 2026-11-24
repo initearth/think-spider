@@ -3,7 +3,7 @@
 仓库地址：**<https://github.com/initearth/ThinkPHP-PanGu/>**
 在线站点：**<https://initearth.github.io/ThinkPHP-PanGu/>**
 
-# youvision/think-spider
+# initearth/think-spider
 
 ThinkPHP 8 搜索引擎蜘蛛访问统计组件，自动识别并记录各大搜索引擎蜘蛛的访问，提供按引擎、按日期、按站点的统计数据。
 
@@ -11,14 +11,14 @@ ThinkPHP 8 搜索引擎蜘蛛访问统计组件，自动识别并记录各大搜
 
 | 引擎 | 标识 | 类 |
 | --- | --- | --- |
-| 百度蜘蛛（Baiduspider） | `baidu` | `Youvision\ThinkSpider\Spider\Baidu` |
-| Google 蜘蛛（Googlebot） | `google` | `Youvision\ThinkSpider\Spider\Google` |
-| 搜狗蜘蛛（Sogou） | `sogou` | `Youvision\ThinkSpider\Spider\Sogou` |
-| Bing 蜘蛛（Bingbot/Msnbot） | `bing` | `Youvision\ThinkSpider\Spider\Bing` |
-| 神马蜘蛛（YisouSpider） | `shenma` | `Youvision\ThinkSpider\Spider\Shenma` |
-| 头条蜘蛛（Bytespider/ByteDanceMCP） | `toutiao` | `Youvision\ThinkSpider\Spider\Toutiao` |
-| 360 蜘蛛（360Spider） | `360` | `Youvision\ThinkSpider\Spider\Qihoo` |
-| Yandex 蜘蛛（YandexBot） | `yandex` | `Youvision\ThinkSpider\Spider\Yandex` |
+| 百度蜘蛛（Baiduspider） | `baidu` | `Initearth\ThinkSpider\Spider\Baidu` |
+| Google 蜘蛛（Googlebot） | `google` | `Initearth\ThinkSpider\Spider\Google` |
+| 搜狗蜘蛛（Sogou） | `sogou` | `Initearth\ThinkSpider\Spider\Sogou` |
+| Bing 蜘蛛（Bingbot/Msnbot） | `bing` | `Initearth\ThinkSpider\Spider\Bing` |
+| 神马蜘蛛（YisouSpider） | `shenma` | `Initearth\ThinkSpider\Spider\Shenma` |
+| 头条蜘蛛（Bytespider/ByteDanceMCP） | `toutiao` | `Initearth\ThinkSpider\Spider\Toutiao` |
+| 360 蜘蛛（360Spider） | `360` | `Initearth\ThinkSpider\Spider\Qihoo` |
+| Yandex 蜘蛛（YandexBot） | `yandex` | `Initearth\ThinkSpider\Spider\Yandex` |
 
 每个引擎独立一个类文件，均提供 `match()`、`version()`、`mobile()`、`stat()`、`trend()` 方法。
 
@@ -34,19 +34,19 @@ ThinkPHP 8 搜索引擎蜘蛛访问统计组件，自动识别并记录各大搜
 ## 安装
 
 ```bash
-composer require youvision/think-spider
+composer require initearth/think-spider
 ```
 
 复制配置文件：
 
 ```bash
-cp vendor/youvision/think-spider/config/spider.php config/spider.php
+cp vendor/initearth/think-spider/config/spider.php config/spider.php
 ```
 
 导入数据表：
 
 ```bash
-mysql -u root -p your_database < vendor/youvision/think-spider/database/spider.sql
+mysql -u root -p your_database < vendor/initearth/think-spider/database/spider.sql
 ```
 
 详细步骤见 [部署文档](docs/部署文档.md)。
@@ -54,7 +54,7 @@ mysql -u root -p your_database < vendor/youvision/think-spider/database/spider.s
 ## 快速使用
 
 ```php
-use Youvision\ThinkSpider\Facade\Spider;
+use Initearth\ThinkSpider\Facade\Spider;
 
 $today = Spider::stat();
 $baidu = Spider::get('baidu')->stat();

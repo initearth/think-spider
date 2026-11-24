@@ -1,11 +1,11 @@
 <?php
 
-namespace Youvision\ThinkSpider;
+namespace Initearth\ThinkSpider;
 
 use think\Service as ThinkService;
-use Youvision\ThinkSpider\Command\Check;
-use Youvision\ThinkSpider\Command\Clean;
-use Youvision\ThinkSpider\Middleware\SpiderRecord;
+use Initearth\ThinkSpider\Command\Check;
+use Initearth\ThinkSpider\Command\Clean;
+use Initearth\ThinkSpider\Middleware\SpiderRecord;
 
 class Service extends ThinkService
 {

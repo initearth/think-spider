@@ -1,6 +1,6 @@
 <?php
 
-namespace Youvision\ThinkSpider\Model;
+namespace Initearth\ThinkSpider\Model;
 
 use think\Model;
 
