@@ -7,6 +7,8 @@
 
 ThinkPHP 8 搜索引擎蜘蛛访问统计组件，自动识别并记录各大搜索引擎蜘蛛的访问，提供按引擎、按日期、按站点的统计数据。
 
+在线文档：**<https://initearth.github.io/think-spider/>**（文档源码位于 `docs/`，基于 VitePress）
+
 ## 支持的搜索引擎
 
 | 引擎 | 标识 | 类 |
@@ -49,7 +51,7 @@ cp vendor/initearth/think-spider/config/spider.php config/spider.php
 mysql -u root -p your_database < vendor/initearth/think-spider/database/spider.sql
 ```
 
-详细步骤见 [部署文档](docs/部署文档.md)。
+详细步骤见 [安装与部署](docs/guide/installation.md)，完整说明请访问 [在线文档](https://initearth.github.io/think-spider/)。
 
 ## 快速使用
 
@@ -66,7 +68,7 @@ $trend = Spider::get('google')->trend(30);
 ```text
 config/spider.php                 配置文件
 database/spider.sql               数据表结构
-docs/部署文档.md                  部署与使用文档
+docs/                             VitePress 文档站源码
 src/Service.php                   服务注册
 src/SpiderManager.php             蜘蛛识别与统计入口
 src/Facade/Spider.php             Facade

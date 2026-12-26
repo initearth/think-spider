@@ -4,3 +4,6 @@
 .phpunit.result.cache
 .idea/
 .vscode/
+node_modules/
+/docs/.vitepress/cache/
+/docs/.vitepress/dist/
