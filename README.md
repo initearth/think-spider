@@ -96,8 +96,3 @@ src/Command/Clean.php             数据清理命令
 ## License
 
 MIT
-
-## ThinkPHP-PanGu - 盘古ThinkPHP开源索引!
-面向 ThinkPHP 的开源工程索引：组件、框架、服务与发布工具，按能力组织，持续整理。
-仓库地址：**<https://github.com/initearth/ThinkPHP-PanGu/>**
-在线站点：**<https://initearth.github.io/ThinkPHP-PanGu/>**
