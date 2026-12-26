@@ -46,3 +46,40 @@ CREATE TABLE IF NOT EXISTS `spider_stat` (
     UNIQUE KEY `uk_site_spider_date` (`site_id`, `spider`, `stat_date`),
     KEY `idx_stat_date` (`stat_date`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='蜘蛛日统计表';
+
+CREATE TABLE IF NOT EXISTS `spider_keyword` (
+    `id`            bigint unsigned NOT NULL AUTO_INCREMENT COMMENT '主键',
+    `site_id`       int unsigned NOT NULL DEFAULT 0 COMMENT '站点ID，用于多站点隔离',
+    `visit_id`      bigint unsigned NOT NULL DEFAULT 0 COMMENT '关联访问明细ID，0表示手动上报',
+    `spider`        varchar(32) NOT NULL DEFAULT '' COMMENT '蜘蛛标识',
+    `search_engine` varchar(32) NOT NULL DEFAULT '' COMMENT '来源搜索引擎标识',
+    `keyword`       varchar(255) NOT NULL DEFAULT '' COMMENT '搜索来源关键字',
+    `keyword_hash`  char(32) NOT NULL DEFAULT '' COMMENT '关键字MD5，用于聚合去重',
+    `source_url`    varchar(1000) NOT NULL DEFAULT '' COMMENT '来源搜索结果页或引荐页URL',
+    `visit_date`    date NOT NULL COMMENT '访问日期',
+    `created_at`    datetime DEFAULT NULL COMMENT '创建时间',
+    PRIMARY KEY (`id`),
+    KEY `idx_site_date` (`site_id`, `visit_date`),
+    KEY `idx_keyword_date` (`keyword_hash`, `visit_date`),
+    KEY `idx_engine_date` (`search_engine`, `visit_date`),
+    KEY `idx_visit` (`visit_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='蜘蛛搜索来源关键字表';
+
+CREATE TABLE IF NOT EXISTS `spider_source_link` (
+    `id`          bigint unsigned NOT NULL AUTO_INCREMENT COMMENT '主键',
+    `site_id`     int unsigned NOT NULL DEFAULT 0 COMMENT '站点ID，用于多站点隔离',
+    `visit_id`    bigint unsigned NOT NULL DEFAULT 0 COMMENT '关联访问明细ID，0表示手动上报',
+    `spider`      varchar(32) NOT NULL DEFAULT '' COMMENT '蜘蛛标识',
+    `source_url`  varchar(1000) NOT NULL DEFAULT '' COMMENT '来源外部链接（搜索结果页或引荐页URL）',
+    `url_hash`    char(32) NOT NULL DEFAULT '' COMMENT '来源URL的MD5，用于聚合去重',
+    `source_host` varchar(255) NOT NULL DEFAULT '' COMMENT '来源域名',
+    `source_type` varchar(20) NOT NULL DEFAULT 'external' COMMENT '来源类型：search搜索结果页 external外部引荐页',
+    `target_url`  varchar(1000) NOT NULL DEFAULT '' COMMENT '被访问的目标URL',
+    `visit_date`  date NOT NULL COMMENT '访问日期',
+    `created_at`  datetime DEFAULT NULL COMMENT '创建时间',
+    PRIMARY KEY (`id`),
+    KEY `idx_site_date` (`site_id`, `visit_date`),
+    KEY `idx_host_date` (`source_host`(191), `visit_date`),
+    KEY `idx_type_date` (`source_type`, `visit_date`),
+    KEY `idx_visit` (`visit_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='蜘蛛来源外部链接表';

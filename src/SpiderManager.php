@@ -4,6 +4,8 @@ namespace Initearth\ThinkSpider;
 
 use think\Request;
 use think\Response;
+use Initearth\ThinkSpider\Model\SpiderKeyword;
+use Initearth\ThinkSpider\Model\SpiderSourceLink;
 use Initearth\ThinkSpider\Model\SpiderVisit;
 use Initearth\ThinkSpider\Spider\AbstractSpider;
 use Initearth\ThinkSpider\Spider\Baidu;
@@ -15,6 +17,7 @@ use Initearth\ThinkSpider\Spider\Sogou;
 use Initearth\ThinkSpider\Spider\Toutiao;
 use Initearth\ThinkSpider\Spider\Yandex;
 use Initearth\ThinkSpider\Support\Recorder;
+use Initearth\ThinkSpider\Support\SourceRecorder;
 
 class SpiderManager
 {
@@ -33,12 +36,15 @@ class SpiderManager
 
     protected Recorder $recorder;
 
+    protected SourceRecorder $sourceRecorder;
+
     protected ?array $instances = null;
 
     public function __construct(array $config = [])
     {
         $this->config = $config;
         $this->recorder = new Recorder($config);
+        $this->sourceRecorder = new SourceRecorder($config);
     }
 
     public function enabled(): bool
@@ -178,6 +184,54 @@ class SpiderManager
             'days'    => $days,
             'spiders' => $spiders,
         ];
+    }
+
+    /**
+     * 解析 Referer 中的搜索来源关键字与外部链接
+     */
+    public function parseReferer(string $referer, string $currentHost = ''): array
+    {
+        return $this->sourceRecorder->parser()->parse($referer, $currentHost);
+    }
+
+    /**
+     * 指定日期的搜索来源关键字 Top N
+     */
+    public function keywords(string $date = '', ?int $siteId = null, int $limit = 20): array
+    {
+        return $this->sourceRecorder->keywords($date, $siteId, $limit);
+    }
+
+    /**
+     * 指定日期的来源外部链接 Top N
+     */
+    public function sourceLinks(string $date = '', ?int $siteId = null, int $limit = 20): array
+    {
+        return $this->sourceRecorder->sourceLinks($date, $siteId, $limit);
+    }
+
+    /**
+     * 手动写入一条搜索来源关键字记录
+     */
+    public function recordKeyword(
+        string $keyword,
+        string $sourceUrl = '',
+        string $searchEngine = '',
+        ?int $siteId = null
+    ): ?SpiderKeyword {
+        return $this->sourceRecorder->recordKeyword($keyword, $sourceUrl, $searchEngine, '', (int) ($siteId ?? 0));
+    }
+
+    /**
+     * 手动写入一条来源外部链接记录
+     */
+    public function recordSourceLink(
+        string $sourceUrl,
+        string $targetUrl = '',
+        string $sourceType = 'external',
+        ?int $siteId = null
+    ): ?SpiderSourceLink {
+        return $this->sourceRecorder->recordSourceLink($sourceUrl, $targetUrl, $sourceType, '', (int) ($siteId ?? 0));
     }
 
     protected function matchPath(string $path, array $patterns): bool

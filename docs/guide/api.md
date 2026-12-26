@@ -17,6 +17,11 @@
 | `record(Request $request, AbstractSpider $spider, ?Response $response = null)` | `?SpiderVisit` | 手动写入访问记录并更新日统计 |
 | `stat(string $date = '', ?int $siteId = null)` | `array` | 指定日期的全部引擎汇总统计 |
 | `trend(int $days = 7, ?int $siteId = null)` | `array` | 近 N 天全部引擎趋势 |
+| `parseReferer(string $referer, string $currentHost = '')` | `array` | 解析 Referer 中的来源关键字与外部链接 |
+| `keywords(string $date = '', ?int $siteId = null, int $limit = 20)` | `array` | 指定日期搜索来源关键字 Top N |
+| `sourceLinks(string $date = '', ?int $siteId = null, int $limit = 20)` | `array` | 指定日期来源外部链接 Top N |
+| `recordKeyword(string $keyword, string $sourceUrl = '', string $searchEngine = '', ?int $siteId = null)` | `?SpiderKeyword` | 手动写入一条来源关键字 |
+| `recordSourceLink(string $sourceUrl, string $targetUrl = '', string $sourceType = 'external', ?int $siteId = null)` | `?SpiderSourceLink` | 手动写入一条来源外部链接 |
 
 ## 汇总统计 `stat()`
 
@@ -132,6 +137,28 @@ $visit = Spider::record(request(), $spider);
 ```
 
 中间件 `SpiderRecord` 在响应生成后调用 `record()`，写入失败时会被异常捕获；仅当 `debug = true` 时错误才写入应用日志，不会影响正常业务响应。
+
+## 来源关键字与外部链接
+
+```php
+use Initearth\ThinkSpider\Facade\Spider;
+
+// 解析 Referer（不写库）
+$parsed = Spider::parseReferer(
+    'https://www.baidu.com/s?wd=thinkphp%20%E8%9C%98%E8%9B%9B',
+    'www.example.com'
+);
+
+// 手动上报来源数据
+Spider::recordKeyword('thinkphp 蜘蛛', 'https://www.baidu.com/s?wd=thinkphp', 'baidu', 1);
+Spider::recordSourceLink('https://example.org/blog', 'https://www.example.com/article/1', 'external', 1);
+
+// 查询当日 Top N
+$keywords = Spider::keywords('', 1, 20);
+$links = Spider::sourceLinks('', 1, 20);
+```
+
+详细解析规则、返回结构与配置见 [来源关键字与外部链接](./source-tracking.md)。
 
 ## 控制器示例
 

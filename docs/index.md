@@ -26,6 +26,8 @@ features:
     details: 支持路径白名单 / 黑名单（* 通配）、IP 忽略、请求方法过滤与单引擎开关。
   - title: 真实性校验与运维命令
     details: 可选反向 DNS + 正向解析防伪造 UA；内置 spider:check 自检与 spider:clean 清理命令。
+  - title: 来源关键字与外部链接
+    details: 独立记录搜索来源关键字与来源外部链接，支持 UTF-8 / GBK 解码、自定义搜索引擎与手动上报。
 ---
 
 ## 三步接入
@@ -50,6 +52,8 @@ use Initearth\ThinkSpider\Facade\Spider;
 $today = Spider::stat();                    // 今日全部引擎统计
 $baidu = Spider::get('baidu')->stat();      // 百度蜘蛛今日统计
 $trend = Spider::trend(30);                 // 近 30 天全部引擎趋势
+$keywords = Spider::keywords();             // 今日搜索来源关键字 Top 20
+$links = Spider::sourceLinks();             // 今日来源外部链接 Top 20
 ```
 
-详细用法请阅读 [快速开始](/guide/getting-started) 与 [统计 API](/guide/api)。
+详细用法请阅读 [快速开始](/guide/getting-started)、[统计 API](/guide/api) 与 [来源关键字与外部链接](/guide/source-tracking)。

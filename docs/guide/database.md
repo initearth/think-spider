@@ -56,14 +56,53 @@
 - 唯一索引 `uk_site_spider_date (site_id, spider, stat_date)`：保证每个站点、每个引擎、每天只有一条统计记录。
 - 普通索引 `idx_stat_date (stat_date)`：按日期查询与清理。
 
+## `spider_keyword` 搜索来源关键字表
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `id` | bigint unsigned | 主键 |
+| `site_id` | int unsigned | 站点 ID |
+| `visit_id` | bigint unsigned | 关联访问明细 ID，0 表示手动上报 |
+| `spider` | varchar(32) | 蜘蛛标识 |
+| `search_engine` | varchar(32) | 来源搜索引擎标识 |
+| `keyword` | varchar(255) | 搜索来源关键字（UTF-8） |
+| `keyword_hash` | char(32) | 关键字 MD5，用于聚合去重 |
+| `source_url` | varchar(1000) | 来源搜索结果页或引荐页 URL |
+| `visit_date` | date | 访问日期 |
+| `created_at` | datetime | 创建时间 |
+
+索引：`idx_site_date (site_id, visit_date)`、`idx_keyword_date (keyword_hash, visit_date)`、`idx_engine_date (search_engine, visit_date)`、`idx_visit (visit_id)`。
+
+## `spider_source_link` 来源外部链接表
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `id` | bigint unsigned | 主键 |
+| `site_id` | int unsigned | 站点 ID |
+| `visit_id` | bigint unsigned | 关联访问明细 ID，0 表示手动上报 |
+| `spider` | varchar(32) | 蜘蛛标识 |
+| `source_url` | varchar(1000) | 来源外部链接（搜索结果页或引荐页 URL） |
+| `url_hash` | char(32) | 来源 URL 的 MD5，用于聚合去重 |
+| `source_host` | varchar(255) | 来源域名 |
+| `source_type` | varchar(20) | `search` 搜索结果页 / `external` 外部引荐页 |
+| `target_url` | varchar(1000) | 被访问的目标 URL |
+| `visit_date` | date | 访问日期 |
+| `created_at` | datetime | 创建时间 |
+
+索引：`idx_site_date (site_id, visit_date)`、`idx_host_date (source_host(191), visit_date)`、`idx_type_date (source_type, visit_date)`、`idx_visit (visit_id)`。
+
+详见 [来源关键字与外部链接](./source-tracking.md)。
+
 ## 表前缀与自定义表名
 
-若项目表前缀为 `tp_`，请把 SQL 中的表名改为 `tp_spider_visit`、`tp_spider_stat`，并在 `config/spider.php` 中保持**不含前缀**的配置：
+若项目表前缀为 `tp_`，请把 SQL 中的四张表名改为 `tp_spider_visit`、`tp_spider_stat`、`tp_spider_keyword`、`tp_spider_source_link`，并在 `config/spider.php` 中保持**不含前缀**的配置：
 
 ```php
 'tables' => [
-    'visit' => 'spider_visit',
-    'stat'  => 'spider_stat',
+    'visit'       => 'spider_visit',
+    'stat'        => 'spider_stat',
+    'keyword'     => 'spider_keyword',
+    'source_link' => 'spider_source_link',
 ],
 ```
 
@@ -91,4 +130,20 @@ FROM spider_visit
 WHERE verified = 0
 ORDER BY id DESC
 LIMIT 50;
+
+-- 今日搜索来源关键字 Top 20
+SELECT keyword, search_engine, COUNT(*) AS num
+FROM spider_keyword
+WHERE visit_date = CURDATE()
+GROUP BY keyword_hash, keyword, search_engine
+ORDER BY num DESC
+LIMIT 20;
+
+-- 今日来源外部链接 Top 20
+SELECT MIN(source_url) AS source_url, source_host, source_type, COUNT(*) AS num
+FROM spider_source_link
+WHERE visit_date = CURDATE()
+GROUP BY url_hash, source_host, source_type
+ORDER BY num DESC
+LIMIT 20;
 ```

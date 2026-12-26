@@ -14,10 +14,13 @@ class Recorder
 
     protected Verifier $verifier;
 
+    protected SourceRecorder $sourceRecorder;
+
     public function __construct(array $config = [])
     {
         $this->config = $config;
         $this->verifier = new Verifier((array) ($config['verify'] ?? []));
+        $this->sourceRecorder = new SourceRecorder($config);
     }
 
     public function record(Request $request, AbstractSpider $spider, ?Response $response = null): ?SpiderVisit
@@ -42,6 +45,9 @@ class Recorder
         }
 
         $visit = null;
+        $targetUrl = $this->limit((string) $request->url(true), 1000);
+        $currentHost = (string) $request->host();
+        $referer = (string) $request->header('referer', '');
 
         if ((bool) ($this->config['log_visit'] ?? true)) {
             $visit = SpiderVisit::create([
@@ -53,10 +59,10 @@ class Recorder
                 'user_agent'  => $userAgent,
                 'ip'          => $this->limit($ip, 45),
                 'ip_hash'     => md5($ip),
-                'url'         => $this->limit((string) $request->url(true), 1000),
+                'url'         => $targetUrl,
                 'path'        => $this->limit('/' . ltrim((string) $request->pathinfo(), '/'), 255),
-                'host'        => $this->limit((string) $request->host(), 255),
-                'referer'     => $this->limit((string) $request->header('referer', ''), 1000),
+                'host'        => $this->limit($currentHost, 255),
+                'referer'     => $this->limit($referer, 1000),
                 'method'      => strtoupper((string) $request->method()),
                 'status_code' => $response ? (int) $response->getCode() : 0,
                 'visit_date'  => $date,
@@ -77,7 +83,30 @@ class Recorder
             $this->updateStat($siteId, $spider, $date, $time, $mobile, $isNewIp);
         }
 
+        $this->recordSources($referer, $currentHost, $targetUrl, $siteId, $spider->key(), $visit ? (int) $visit->id : 0, $date);
+
         return $visit;
+    }
+
+    protected function recordSources(
+        string $referer,
+        string $currentHost,
+        string $targetUrl,
+        int $siteId,
+        string $spiderKey,
+        int $visitId,
+        string $date
+    ): void {
+        try {
+            $this->sourceRecorder->record($referer, $currentHost, $targetUrl, $siteId, $spiderKey, $visitId, $date);
+        } catch (\Throwable $e) {
+            if ((bool) ($this->config['debug'] ?? false)) {
+                try {
+                    \think\facade\Log::error('[think-spider] source: ' . $e->getMessage());
+                } catch (\Throwable $ignore) {
+                }
+            }
+        }
     }
 
     protected function updateStat(

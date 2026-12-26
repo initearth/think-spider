@@ -1,8 +1,3 @@
-## ThinkPHP-PanGu - 盘古ThinkPHP开源索引!
-面向 ThinkPHP 的开源工程索引：组件、框架、服务与发布工具，按能力组织，持续整理。
-仓库地址：**<https://github.com/initearth/ThinkPHP-PanGu/>**
-在线站点：**<https://initearth.github.io/ThinkPHP-PanGu/>**
-
 # initearth/think-spider
 
 ThinkPHP 8 搜索引擎蜘蛛访问统计组件，自动识别并记录各大搜索引擎蜘蛛的访问，提供按引擎、按日期、按站点的统计数据。
@@ -28,6 +23,7 @@ ThinkPHP 8 搜索引擎蜘蛛访问统计组件，自动识别并记录各大搜
 
 - 全局中间件自动采集，无需改动业务控制器
 - 访问明细 + 按日聚合双层统计，支持 PV、UV、移动端 PV
+- 独立记录搜索来源关键字与外部链接（`spider_keyword`、`spider_source_link`），支持 UTF-8 / GBK 解码与自定义搜索引擎
 - 支持多站点隔离（`site_id` 支持闭包动态解析）
 - 支持路径白名单/黑名单、IP 忽略、请求方法过滤
 - 可选反向 DNS + 正向解析校验蜘蛛真实性，防止伪造 UA
@@ -61,6 +57,8 @@ use Initearth\ThinkSpider\Facade\Spider;
 $today = Spider::stat();
 $baidu = Spider::get('baidu')->stat();
 $trend = Spider::get('google')->trend(30);
+$keywords = Spider::keywords();    // 搜索来源关键字 Top 20
+$links = Spider::sourceLinks();    // 来源外部链接 Top 20
 ```
 
 ## 目录结构
@@ -85,7 +83,11 @@ src/Spider/Qihoo.php              360 蜘蛛
 src/Spider/Yandex.php             Yandex 蜘蛛
 src/Model/SpiderVisit.php         访问明细模型
 src/Model/SpiderStat.php          日统计模型
+src/Model/SpiderKeyword.php       来源关键字模型
+src/Model/SpiderSourceLink.php    来源外部链接模型
 src/Support/Recorder.php          写入与聚合
+src/Support/SourceRecorder.php    来源关键字与外部链接写入
+src/Support/RefererParser.php     Referer 解析
 src/Support/Verifier.php          真实性校验
 src/Command/Check.php             配置自检命令
 src/Command/Clean.php             数据清理命令
@@ -94,3 +96,8 @@ src/Command/Clean.php             数据清理命令
 ## License
 
 MIT
+
+## ThinkPHP-PanGu - 盘古ThinkPHP开源索引!
+面向 ThinkPHP 的开源工程索引：组件、框架、服务与发布工具，按能力组织，持续整理。
+仓库地址：**<https://github.com/initearth/ThinkPHP-PanGu/>**
+在线站点：**<https://initearth.github.io/ThinkPHP-PanGu/>**

@@ -22,8 +22,10 @@ return [
     // 数据表名，不含表前缀（模型会自动读取项目配置的 prefix）
     // 如修改表名，需同步修改 database/spider.sql
     'tables' => [
-        'visit' => 'spider_visit',
-        'stat'  => 'spider_stat',
+        'visit'       => 'spider_visit',
+        'stat'        => 'spider_stat',
+        'keyword'     => 'spider_keyword',
+        'source_link' => 'spider_source_link',
     ],
 
     // 是否记录每次访问明细
@@ -47,6 +49,26 @@ return [
 
     // 忽略的 IP，精确匹配
     'ignore_ips' => [],
+
+    // 来源关键字与外部链接记录（分别写入 spider_keyword、spider_source_link 表）
+    // 从请求的 Referer 解析搜索关键字与来源外部链接；站内 Referer 自动忽略
+    'source' => [
+        // 是否开启来源解析与记录
+        'enable' => true,
+
+        // 来源 URL 与目标 URL 最大长度
+        'max_url_length' => 1000,
+
+        // 搜索关键字最大长度
+        'max_keyword_length' => 255,
+
+        // 未在已知搜索引擎参数中命中关键字时，尝试的通用查询参数
+        'fallback_params' => ['q', 'query', 'wd', 'keyword', 'word', 'kw', 'k', 'text'],
+
+        // 搜索引擎域名与关键字参数映射；可覆盖内置引擎或追加自定义引擎
+        // 格式：'标识' => ['hosts' => ['example.com'], 'params' => ['q']]
+        'engines' => [],
+    ],
 
     // 蜘蛛真实性校验
     // 通过反向 DNS 解析 IP 得到主机名，再校验主机名后缀与正向解析结果

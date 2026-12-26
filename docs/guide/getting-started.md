@@ -41,7 +41,7 @@ mysql -u root -p your_database < vendor/initearth/think-spider/database/spider.s
 php think spider:check
 ```
 
-该命令会输出配置状态、引擎规则数量、两张数据表的可访问性与今日统计。
+该命令会输出配置状态、引擎规则数量、四张数据表（`spider_visit`、`spider_stat`、`spider_keyword`、`spider_source_link`）的可访问性与今日统计。
 
 模拟一次百度蜘蛛访问：
 
@@ -54,9 +54,11 @@ curl -A "Mozilla/5.0 (compatible; Baiduspider/2.0; +http://www.baidu.com/search/
 ```sql
 SELECT * FROM spider_visit ORDER BY id DESC LIMIT 10;
 SELECT * FROM spider_stat WHERE stat_date = CURDATE();
+SELECT * FROM spider_keyword ORDER BY id DESC LIMIT 10;
+SELECT * FROM spider_source_link ORDER BY id DESC LIMIT 10;
 ```
 
-正常情况下 `spider_visit` 新增一条 `spider = baidu` 的记录，`spider_stat` 当日 `pv` 加 1。
+正常情况下 `spider_visit` 新增一条 `spider = baidu` 的记录，`spider_stat` 当日 `pv` 加 1。若请求携带了外部 Referer，会同步写入 `spider_source_link`；能解析出搜索关键字时还会写入 `spider_keyword`。
 
 ## 读取统计
 
@@ -113,7 +115,11 @@ src/Spider/Concerns/QueryStat.php 统计查询
 src/Spider/{Baidu,Google,Sogou,Bing,Shenma,Toutiao,Qihoo,Yandex}.php
 src/Model/SpiderVisit.php         访问明细模型
 src/Model/SpiderStat.php          日统计模型
+src/Model/SpiderKeyword.php       来源关键字模型
+src/Model/SpiderSourceLink.php    来源外部链接模型
 src/Support/Recorder.php          写入与聚合
+src/Support/SourceRecorder.php    来源关键字与外部链接写入
+src/Support/RefererParser.php     Referer 解析
 src/Support/Verifier.php          真实性校验
 src/Command/Check.php             配置自检命令
 src/Command/Clean.php             数据清理命令

@@ -24,6 +24,7 @@ use Initearth\ThinkSpider\Spider\Shenma;
 use Initearth\ThinkSpider\Spider\Sogou;
 use Initearth\ThinkSpider\Spider\Toutiao;
 use Initearth\ThinkSpider\Spider\Yandex;
+use Initearth\ThinkSpider\Support\RefererParser;
 
 $cases = [
     [
@@ -130,6 +131,87 @@ $browser = new Baidu([]);
 if ($browser->match('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36')) {
     $failed++;
     fwrite(STDERR, "失败：普通浏览器被识别为百度蜘蛛\n");
+}
+
+$refererCases = [
+    [
+        'label'   => '百度 UTF-8 关键字',
+        'referer' => 'https://www.baidu.com/s?wd=thinkphp%20%E8%9C%98%E8%9B%9B&rn=10',
+        'expect'  => ['search_engine' => 'baidu', 'keyword' => 'thinkphp 蜘蛛', 'source_type' => 'search', 'source_host' => 'www.baidu.com'],
+    ],
+    [
+        'label'   => '百度 GBK 关键字',
+        'referer' => 'https://www.baidu.com/s?wd=%D6%D0%CE%C4',
+        'expect'  => ['search_engine' => 'baidu', 'keyword' => '中文'],
+    ],
+    [
+        'label'   => 'Google 关键字',
+        'referer' => 'https://www.google.com/search?q=thinkphp8+spider&num=10',
+        'expect'  => ['search_engine' => 'google', 'keyword' => 'thinkphp8 spider', 'source_type' => 'search'],
+    ],
+    [
+        'label'   => 'Bing 关键字',
+        'referer' => 'https://www.bing.com/search?q=baiduspider',
+        'expect'  => ['search_engine' => 'bing', 'keyword' => 'baiduspider'],
+    ],
+    [
+        'label'   => '搜狗关键字',
+        'referer' => 'https://www.sogou.com/web?query=%E8%9C%98%E8%9B%9B%E7%BB%9F%E8%AE%A1',
+        'expect'  => ['search_engine' => 'sogou', 'keyword' => '蜘蛛统计'],
+    ],
+    [
+        'label'   => '360 关键字',
+        'referer' => 'https://www.so.com/s?q=think-spider',
+        'expect'  => ['search_engine' => '360', 'keyword' => 'think-spider'],
+    ],
+    [
+        'label'   => 'Yandex 关键字',
+        'referer' => 'https://yandex.com/search/?text=thinkphp',
+        'expect'  => ['search_engine' => 'yandex', 'keyword' => 'thinkphp'],
+    ],
+    [
+        'label'   => '外部引荐链接',
+        'referer' => 'https://example.org/blog/recommend',
+        'expect'  => ['search_engine' => '', 'keyword' => '', 'source_type' => 'external', 'source_host' => 'example.org'],
+    ],
+    [
+        'label'   => '站内来源忽略',
+        'referer' => 'https://www.example.com/article/1',
+        'host'    => 'www.example.com',
+        'expect'  => ['source_url' => '', 'source_host' => '', 'keyword' => ''],
+    ],
+    [
+        'label'   => '空来源',
+        'referer' => '',
+        'expect'  => ['source_url' => '', 'keyword' => ''],
+    ],
+    [
+        'label'   => '自定义搜索引擎',
+        'referer' => 'https://search.example.org/?s=custom',
+        'config'  => [
+            'engines' => ['mysearch' => ['hosts' => ['search.example.org'], 'params' => ['s']]],
+            'fallback_params' => [],
+        ],
+        'expect'  => ['search_engine' => 'mysearch', 'keyword' => 'custom', 'source_type' => 'search'],
+    ],
+];
+
+foreach ($refererCases as $case) {
+    $total++;
+    $parser = new RefererParser((array) ($case['config'] ?? []));
+    $result = $parser->parse($case['referer'], (string) ($case['host'] ?? ''));
+    $mismatch = [];
+
+    foreach ($case['expect'] as $field => $expected) {
+        if (($result[$field] ?? null) !== $expected) {
+            $mismatch[] = sprintf('%s=%s(期望 %s)', $field, var_export($result[$field] ?? null, true), var_export($expected, true));
+        }
+    }
+
+    if ($mismatch !== []) {
+        $failed++;
+        fwrite(STDERR, "失败：来源解析 [{$case['label']}] " . implode('，', $mismatch) . "\n");
+    }
 }
 
 if ($failed > 0) {

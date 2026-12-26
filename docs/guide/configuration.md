@@ -14,6 +14,8 @@
 | `connection` | `''` | 数据库连接名，留空使用默认连接 |
 | `tables.visit` | `spider_visit` | 访问明细表名，不含前缀 |
 | `tables.stat` | `spider_stat` | 日统计表名，不含前缀 |
+| `tables.keyword` | `spider_keyword` | 来源关键字表名，不含前缀 |
+| `tables.source_link` | `spider_source_link` | 来源外部链接表名，不含前缀 |
 | `log_visit` | `true` | 是否记录访问明细；关闭后无法统计 UV |
 | `stat_daily` | `true` | 是否维护日统计表 |
 | `unique_uv` | `true` | 是否按 IP 去重统计 UV；关闭后 UV 恒为 0 |
@@ -35,6 +37,18 @@
 匹配时 `*` 会被转换为 `.*` 并锚定首尾（`^...$`），因此 `/article/*` 可匹配 `/article/123` 与 `/article/123/comments`，但不匹配 `/article`。
 
 过滤顺序为：`enable` → `record_methods` → `only_paths` → `ignore_paths` → `ignore_ips`。
+
+## 来源解析配置
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `source.enable` | `true` | 是否解析 Referer 并写入来源关键字与外部链接表 |
+| `source.max_url_length` | `1000` | 来源 URL 与目标 URL 最大长度 |
+| `source.max_keyword_length` | `255` | 搜索关键字最大长度 |
+| `source.fallback_params` | `['q','query','wd','keyword','word','kw','k','text']` | 通用关键字查询参数 |
+| `source.engines` | `[]` | 覆盖内置或追加自定义搜索引擎的域名与关键字参数 |
+
+详细规则见 [来源关键字与外部链接](./source-tracking.md)。
 
 ## 真实性校验配置
 
@@ -77,8 +91,10 @@ return [
     },
     'connection' => '',
     'tables' => [
-        'visit' => 'spider_visit',
-        'stat'  => 'spider_stat',
+        'visit'       => 'spider_visit',
+        'stat'        => 'spider_stat',
+        'keyword'     => 'spider_keyword',
+        'source_link' => 'spider_source_link',
     ],
     'log_visit' => true,
     'stat_daily' => true,
@@ -87,6 +103,13 @@ return [
     'only_paths' => [],
     'ignore_paths' => ['/admin/*', '/api/*'],
     'ignore_ips' => ['127.0.0.1'],
+    'source' => [
+        'enable' => true,
+        'max_url_length' => 1000,
+        'max_keyword_length' => 255,
+        'fallback_params' => ['q', 'query', 'wd', 'keyword', 'word', 'kw', 'k', 'text'],
+        'engines' => [],
+    ],
     'verify' => [
         'enable' => false,
         'cache_ttl' => 86400,

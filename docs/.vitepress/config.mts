@@ -36,6 +36,7 @@ export default defineConfig({
           { text: '统计 API', link: '/guide/api' },
           { text: '蜘蛛识别与引擎规则', link: '/guide/spiders' },
           { text: '多站点统计', link: '/guide/multi-site' },
+          { text: '来源关键字与外部链接', link: '/guide/source-tracking' },
           { text: '真实性校验', link: '/guide/verification' },
           { text: '命令行工具', link: '/guide/commands' },
         ],

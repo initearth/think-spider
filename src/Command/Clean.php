@@ -6,6 +6,8 @@ use think\console\Command;
 use think\console\Input;
 use think\console\input\Option;
 use think\console\Output;
+use Initearth\ThinkSpider\Model\SpiderKeyword;
+use Initearth\ThinkSpider\Model\SpiderSourceLink;
 use Initearth\ThinkSpider\Model\SpiderStat;
 use Initearth\ThinkSpider\Model\SpiderVisit;
 
@@ -26,12 +28,25 @@ class Clean extends Command
 
         $visits = SpiderVisit::where('visit_date', '<', $before)->delete();
         $stats = SpiderStat::where('stat_date', '<', $before)->delete();
+        $keywords = 0;
+        try {
+            $keywords = SpiderKeyword::where('visit_date', '<', $before)->delete();
+        } catch (\Throwable $ignore) {
+        }
+
+        $links = 0;
+        try {
+            $links = SpiderSourceLink::where('visit_date', '<', $before)->delete();
+        } catch (\Throwable $ignore) {
+        }
 
         $output->writeln(sprintf(
-            '<info>think-spider: 已清理 %s 之前的数据，访问明细 %d 条，日统计 %d 条</info>',
+            '<info>think-spider: 已清理 %s 之前的数据，访问明细 %d 条，日统计 %d 条，来源关键字 %d 条，来源链接 %d 条</info>',
             $before,
             $visits,
-            $stats
+            $stats,
+            $keywords,
+            $links
         ));
 
         return 0;

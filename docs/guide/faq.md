@@ -38,6 +38,13 @@
 
 `total.uv` 是各引擎 UV 之和，同一 IP 访问多个引擎时会在每个引擎各计 1 次 UV。如需全站独立 IP 数，请直接对 `spider_visit` 按日期做 `COUNT(DISTINCT ip_hash)` 查询。
 
+## `spider_keyword` 或 `spider_source_link` 没有数据
+
+1. 执行 `php think spider:check`，确认两张来源表已创建且 `来源解析` 为「开启」。
+2. 搜索引擎蜘蛛抓取时通常不携带 Referer，因此无外链来源时这两张表不会自动产生记录；可通过 `Spider::recordKeyword()` 与 `Spider::recordSourceLink()` 手动上报。
+3. 站内 Referer 会被自动忽略；若目标站与来源站属于同一主域（含子域），同样不会记录。
+4. 若旧项目未重新执行 `database/spider.sql`，会缺少这两张表，重新执行即可（使用 `CREATE TABLE IF NOT EXISTS`，不影响原有数据）。
+
 ## 组件运行出错会影响业务吗
 
 不会。`SpiderRecord` 先将请求交给业务控制器获得响应，再在 `try/catch` 中执行记录；任何写入异常都会被捕获，仅在 `debug = true` 时写入应用日志。

@@ -66,16 +66,22 @@ mysql -u root -p your_database < vendor/initearth/think-spider/database/spider.s
 
 ### 表前缀说明
 
-模型会自动使用项目 `config/database.php` 中配置的 `prefix`。如果项目表前缀为 `tp_`，执行 SQL 前需把 `spider_visit`、`spider_stat` 改成 `tp_spider_visit`、`tp_spider_stat`。
+模型会自动使用项目 `config/database.php` 中配置的 `prefix`。如果项目表前缀为 `tp_`，执行 SQL 前需把 `spider_visit`、`spider_stat`、`spider_keyword`、`spider_source_link` 分别加上 `tp_` 前缀。
 
 `config/spider.php` 中的 `tables` 配置填写**不含前缀**的表名：
 
 ```php
 'tables' => [
-    'visit' => 'spider_visit',
-    'stat'  => 'spider_stat',
+    'visit'       => 'spider_visit',
+    'stat'        => 'spider_stat',
+    'keyword'     => 'spider_keyword',
+    'source_link' => 'spider_source_link',
 ],
 ```
+
+::: tip 已有项目升级
+`database/spider.sql` 中四张表均使用 `CREATE TABLE IF NOT EXISTS`。已安装旧版的用户直接重新执行该 SQL 即可创建两张新增的来源表，原有访问明细与日统计不受影响；升级后执行 `php think spider:check` 确认新表状态。
+:::
 
 ## 5. 中间件注册
 
@@ -110,7 +116,7 @@ return [
 php think spider:check
 ```
 
-命令会输出统计开关、数据库连接、数据表名、每个引擎的启用状态与规则数量，并检查两张数据表是否可访问、输出今日统计。如果数据表报错，请先完成第 4 步。
+命令会输出统计开关、来源解析状态、数据库连接、数据表名、每个引擎的启用状态与规则数量，并检查四张数据表是否可访问、输出今日统计与关键字 / 来源链接 Top 5。如果数据表报错，请先完成第 4 步。
 
 模拟蜘蛛访问：
 
