@@ -1,0 +1,30 @@
+import{_ as a,o as n,c as p,a2 as e}from"./chunks/framework.uQvViDIf.js";const k=JSON.parse('{"title":"命令行工具","description":"","frontmatter":{},"headers":[],"relativePath":"guide/commands.md","filePath":"guide/commands.md","lastUpdated":1798303747000}'),i={name:"guide/commands.md"};function l(t,s,d,c,o,h){return n(),p("div",null,[...s[0]||(s[0]=[e(`<h1 id="命令行工具" tabindex="-1">命令行工具 <a class="header-anchor" href="#命令行工具" aria-label="Permalink to &quot;命令行工具&quot;">​</a></h1><p>组件在控制台模式下自动注册两条命令，无需手动配置。</p><h2 id="spider-check-配置自检" tabindex="-1"><code>spider:check</code> 配置自检 <a class="header-anchor" href="#spider-check-配置自检" aria-label="Permalink to &quot;\`spider:check\` 配置自检&quot;">​</a></h2><div class="language-bash vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang">bash</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">php</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;"> think</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;"> spider:check</span></span></code></pre></div><p>输出内容包括：</p><ul><li>统计总开关、自动中间件、记录明细、日统计、UV 去重、真实性校验、来源解析的开启状态</li><li>数据库连接名与四张数据表名称</li><li>8 个引擎的启用状态、UA 规则数量、移动端规则数量</li><li><code>spider_visit</code>、<code>spider_stat</code>、<code>spider_keyword</code>、<code>spider_source_link</code> 的可访问性及记录总数</li><li>今日统计汇总（PV、UV、移动 PV）与关键字 / 来源链接 Top 5</li></ul><p>典型输出：</p><div class="language-text vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang">text</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>统计总开关：开启</span></span>
+<span class="line"><span>自动中间件：开启</span></span>
+<span class="line"><span>记录明细：开启</span></span>
+<span class="line"><span>日统计：开启</span></span>
+<span class="line"><span>UV去重：开启</span></span>
+<span class="line"><span>真实性校验：关闭</span></span>
+<span class="line"><span>来源解析：开启</span></span>
+<span class="line"><span>数据库连接：默认连接</span></span>
+<span class="line"><span>明细表：spider_visit</span></span>
+<span class="line"><span>统计表：spider_stat</span></span>
+<span class="line"><span>关键字表：spider_keyword</span></span>
+<span class="line"><span>来源链接表：spider_source_link</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>蜘蛛规则：</span></span>
+<span class="line"><span>  baidu    百度蜘蛛     启用  规则 2 条  移动规则 1 条</span></span>
+<span class="line"><span>  google   Google蜘蛛  启用  规则 2 条  移动规则 2 条</span></span>
+<span class="line"><span>  ...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>spider_visit：正常，共 1234 条</span></span>
+<span class="line"><span>spider_stat：正常，共 128 条</span></span>
+<span class="line"><span>spider_keyword：正常，共 45 条</span></span>
+<span class="line"><span>spider_source_link：正常，共 78 条</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>今日统计：PV 128，UV 96，移动PV 32</span></span>
+<span class="line"><span>今日关键字 Top5：thinkphp(5)、蜘蛛统计(3)</span></span>
+<span class="line"><span>今日来源链接 Top5：www.baidu.com(4)、example.org(2)</span></span></code></pre></div><p>如果数据表报错，请先执行 <code>database/spider.sql</code> 并检查表前缀与 <code>tables</code> 配置。</p><h2 id="spider-clean-清理历史数据" tabindex="-1"><code>spider:clean</code> 清理历史数据 <a class="header-anchor" href="#spider-clean-清理历史数据" aria-label="Permalink to &quot;\`spider:clean\` 清理历史数据&quot;">​</a></h2><p>删除指定天数之前的四张表数据：</p><div class="language-bash vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang">bash</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;"># 使用 config/spider.php 中 clean.keep_days（默认 90 天）</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">php</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;"> think</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;"> spider:clean</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;"># 指定保留 30 天</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">php</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;"> think</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;"> spider:clean</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;"> --days=30</span></span></code></pre></div><p><code>--days</code> 会被限制为至少 1 天。清理边界为 <code>date(&#39;Y-m-d&#39;, strtotime(&#39;-&#39; . $days . &#39; days&#39;))</code>，删除 <code>visit_date &lt; before</code> 的明细、来源关键字与来源外部链接，以及 <code>stat_date &lt; before</code> 的日统计。</p><p>命令输出：</p><div class="language-text vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang">text</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>think-spider: 已清理 2026-09-28 之前的数据，访问明细 45678 条，日统计 320 条，来源关键字 86 条，来源链接 142 条</span></span></code></pre></div><h2 id="定时任务" tabindex="-1">定时任务 <a class="header-anchor" href="#定时任务" aria-label="Permalink to &quot;定时任务&quot;">​</a></h2><p>Linux / macOS（crontab，每天凌晨 3 点执行，保留 90 天）：</p><div class="language-text vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang">text</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>0 3 * * * cd /www/wwwroot/your-project &amp;&amp; php think spider:clean --days=90 &gt; /dev/null 2&gt;&amp;1</span></span></code></pre></div><p>Windows 计划任务：程序填 <code>php.exe</code> 路径，参数填 <code>think spider:clean --days=90</code>，起始位置填项目根目录。</p><div class="tip custom-block"><p class="custom-block-title">保留策略建议</p><p>访问明细表随访问量增长较快，高流量站点建议保留 30–90 天；日统计表每天每站点每引擎最多一条记录，数据量很小，可以长期保留（通过配置无法单独关闭日统计清理，如需长期保留可将明细导出归档后再清理）。</p></div>`,20)])])}const g=a(i,[["render",l]]);export{k as __pageData,g as default};
